@@ -182,8 +182,9 @@ az containerapp create \
   --environment $ENV \
   --image $ACR.azurecr.io/$NAVN:latest \
   --registry-server $ACR.azurecr.io \
-  --ingress external \
-  --target-port 8080 \
+  --registry-username <admin-bruker> \
+  --registry-password '<admin-passord>' \
+  --ingress external --target-port 8080 \
   --query properties.configuration.ingress.fqdn -o tsv
 ```
 
