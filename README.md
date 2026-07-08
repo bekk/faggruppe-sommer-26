@@ -54,18 +54,18 @@ az extension add --name containerapp --upgrade
 
 ---
 
-## 🛠️ Engangsoppsett (gjøres ÉN gang av arrangøren)
+## 🛠️ Engangsoppsett (gjøres ÉN gang av Jørgen denne gangen)
 
 Alle deltakere deler én ressursgruppe, ett container-registry og ett
 Container Apps-miljø. Denne delen kjøres bare én gang – deltakerne hopper rett
 til [deltaker-stegene](#-deltaker-stegene-gjøres-av-hver-enkelt).
 
+### Felles navn
+ACR MÅ være globalt unikt, kun små bokstaver/tall
 ```bash
-# Felles navn – del disse med deltakerne
 RG=faggruppe-rg
-LOC=swedencentral          # nær Norge og god kapasitet. Får du AKSCapacityHeavyUsage,
-                           # prøv northeurope eller norwayeast (samme LOC for alle deltakere)
-ACR=faggruppeacr           # MÅ være globalt unikt, kun små bokstaver/tall
+LOC=swedencentral
+ACR=faggruppeacr
 ENV=faggruppe-env
 
 # Ressursgruppe
@@ -78,7 +78,7 @@ az acr create --resource-group $RG --name $ACR --sku Basic --admin-enabled true
 az containerapp env create --name $ENV --resource-group $RG --location $LOC
 ```
 
-Del disse tre verdiene med deltakerne: **`RG`**, **`ACR`** og **`ENV`**.
+Sett opp disse 3 verdiene i terminalen: **`RG`**, **`ACR`** og **`ENV`**.
 
 ---
 
